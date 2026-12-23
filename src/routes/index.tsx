@@ -1,4 +1,4 @@
-import { createFileRoute } from "@tanstack/react-router";
+import { createFileRoute, Link } from "@tanstack/react-router";
 import { useEffect, useMemo, useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { Tabs, TabsList, TabsTrigger, TabsContent } from "@/components/ui/tabs";
@@ -12,16 +12,31 @@ import { MatchDetailSheet } from "@/components/match/MatchDetailSheet";
 import { AlarmBell } from "@/components/match/AlarmBell";
 import { LiveNowBar } from "@/components/match/LiveNowBar";
 import { TournamentCountdown } from "@/components/dashboard/TournamentCountdown";
+import { HallOfFameBanner } from "@/components/dashboard/HallOfFameBanner";
+import { WinnerCelebrationOverlay } from "@/components/endgame/WinnerCelebrationOverlay";
+import { useTournamentWinner } from "@/hooks/useTournamentWinner";
 import { FeedbackModal } from "@/components/feedback/FeedbackModal";
 import { incrementOpenCount, shouldShowFeedback, markFeedbackShown } from "@/lib/open-counter";
 import type { Match } from "@/data/matches";
 import { getLocalParts } from "@/lib/time";
 import { toast } from "sonner";
-import { CalendarPlus, BellRing, Sparkles } from "lucide-react";
+import { CalendarPlus, BellRing, Sparkles, CheckCircle2, CalendarDays } from "lucide-react";
 import { addMatchToCalendar } from "@/lib/calendar";
 import { haptics } from "@/lib/haptics";
 
-export const Route = createFileRoute("/")({ component: Dashboard });
+export const Route = createFileRoute("/")({
+  component: Dashboard,
+  head: () => ({
+    meta: [
+      { title: "KickTime 2026 — Dein WM-Dashboard mit Live-Phase" },
+      { name: "description", content: "Dein persönliches WM-2026-Dashboard: laufende Turnier-Phase, Empfehlungen für deine Teams und Countdown bis zum Anpfiff." },
+      { property: "og:title", content: "KickTime 2026 — Dein WM-Dashboard" },
+      { property: "og:description", content: "Laufende Turnier-Phase, persönliche Empfehlungen und Countdown zur FIFA WM 2026." },
+      { property: "og:url", content: "https://kicktime-planer.lovable.app/" },
+    ],
+    links: [{ rel: "canonical", href: "https://kicktime-planer.lovable.app/" }],
+  }),
+});
 
 function Dashboard() {
   const state = useAppStore();
@@ -115,16 +130,23 @@ function Dashboard() {
     }
   }, []);
 
+  const winner = useTournamentWinner();
+
   return (
     <div className="p-4 pb-6">
+      {winner && <WinnerCelebrationOverlay winner={winner} />}
       <AnimatePresence>
-        {showCountdown && <TournamentCountdown key="countdown" />}
+        {winner ? (
+          <HallOfFameBanner key="hall-of-fame" winner={winner} />
+        ) : (
+          showCountdown && <TournamentCountdown key="countdown" />
+        )}
       </AnimatePresence>
       <div className="mb-4 flex items-center justify-between gap-2">
-        <h2 className="text-xl font-bold flex items-center gap-2">
+        <h1 className="text-xl font-bold flex items-center gap-2">
           <Sparkles className="h-5 w-5 text-accent" />
-          Dein WM-Tag
-        </h2>
+          Dein WM-Tag 2026
+        </h1>
         <span className="text-[10px] uppercase tracking-wider font-semibold px-2 py-1 rounded-full bg-primary/15 text-primary border border-primary/30">
           {PHASE_LABEL[phase]}
         </span>
@@ -154,35 +176,39 @@ function Dashboard() {
             subtitle="In deinem Zeitfenster – einfach reinsetzen."
             empty="Noch keine perfekten Spiele. Markiere mehr Teams oder erweitere dein Zeitfenster."
           >
-            <Stream
-              matches={perfectSorted}
-              onSelect={setSelected}
-              indicator="perfect"
-              footer={(m) => (
-                <div className="flex items-center gap-2">
-                  <Button
-                    variant="secondary"
-                    size="sm"
-                    className="flex-1"
-                    onClick={(e) => {
-                      e.stopPropagation();
-                      try {
-                        addMatchToCalendar(m);
-                        haptics.tap();
-                        toast.success("Kalender wird geöffnet…", {
-                          description: getLocalParts(m.utcTimestamp).fullStr,
-                        });
-                      } catch {
-                        toast.error("Konnte Kalender nicht öffnen");
-                      }
-                    }}
-                  >
-                    <CalendarPlus className="h-4 w-4 mr-1.5" /> Zum Kalender hinzufügen
-                  </Button>
-                  <AlarmBell match={m} />
-                </div>
-              )}
-            />
+            {perfectSorted.length === 0 ? (
+              <PerfectEmptyState />
+            ) : (
+              <Stream
+                matches={perfectSorted}
+                onSelect={setSelected}
+                indicator="perfect"
+                footer={(m) => (
+                  <div className="flex items-center gap-2">
+                    <Button
+                      variant="secondary"
+                      size="sm"
+                      className="flex-1"
+                      onClick={(e) => {
+                        e.stopPropagation();
+                        try {
+                          addMatchToCalendar(m);
+                          haptics.tap();
+                          toast.success("Kalender wird geöffnet…", {
+                            description: getLocalParts(m.utcTimestamp).fullStr,
+                          });
+                        } catch {
+                          toast.error("Konnte Kalender nicht öffnen");
+                        }
+                      }}
+                    >
+                      <CalendarPlus className="h-4 w-4 mr-1.5" /> Zum Kalender hinzufügen
+                    </Button>
+                    <AlarmBell match={m} />
+                  </div>
+                )}
+              />
+            )}
           </Section>
         </TabsContent>
 
@@ -249,6 +275,31 @@ function Section({
 
 function EmptyHint({ message }: { message: string }) {
   return null; // shown by parent when list empty
+}
+
+function PerfectEmptyState() {
+  return (
+    <motion.div
+      initial={{ opacity: 0, y: 12 }}
+      animate={{ opacity: 1, y: 0 }}
+      transition={{ duration: 0.35, ease: "easeOut" }}
+      className="flex flex-col items-center justify-center rounded-2xl border border-dashed border-border bg-card/50 p-8 text-center"
+    >
+      <div className="mb-4 flex h-14 w-14 items-center justify-center rounded-full bg-primary/10 text-primary">
+        <CheckCircle2 className="h-7 w-7" />
+      </div>
+      <h4 className="mb-1 text-base font-semibold">Alle Spiele dieser Phase abgeschlossen!</h4>
+      <p className="mb-6 max-w-[260px] text-sm text-muted-foreground">
+        Keine ausstehenden Tipps mehr – du hast alles im Blick.
+      </p>
+      <Link to="/spiele">
+        <Button variant="default" size="sm" className="gap-2">
+          <CalendarDays className="h-4 w-4" />
+          Zu den Spielen
+        </Button>
+      </Link>
+    </motion.div>
+  );
 }
 
 function Stream({

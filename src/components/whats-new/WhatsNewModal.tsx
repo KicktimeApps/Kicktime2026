@@ -1,24 +1,24 @@
 import { Dialog, DialogContent, DialogHeader, DialogTitle } from "@/components/ui/dialog";
 import { Button } from "@/components/ui/button";
-import { Trophy, Sparkles, LayoutGrid } from "lucide-react";
+import { Trophy, MousePointerClick, Workflow } from "lucide-react";
 
 type Feature = { icon: typeof Trophy; title: string; text: string };
 
 const FEATURES: Feature[] = [
   {
     icon: Trophy,
-    title: "🎯 Fokus auf die aktuelle Runde",
-    text: "Dein Dashboard zeigt dir ab jetzt immer genau die Phase an, die gerade heiß ist – aktuell das Sechzehntelfinale.",
+    title: "🏆 Korrekter Turnier-Status",
+    text: "Die 4 schlechtesten Gruppendritten werden jetzt automatisch als ausgeschieden erkannt — genau wie im echten WM-2026-Modus (Top 2 + 8 beste Dritte).",
   },
   {
-    icon: LayoutGrid,
-    title: "🧱 Layout-Fix im Turnierbaum",
-    text: "Keine fehlerhaften Flaggen-Stapel mehr bei noch offenen Paarungen. Der restliche Spielplan bleibt absolut sauber und übersichtlich.",
+    icon: Workflow,
+    title: "🛠️ Bugfix: Doppelte KO-Spiele",
+    text: "Beim Auflösen der Bracket-Platzhalter wurde dieselbe Begegnung teils zweimal angezeigt. Der Merge dedupliziert jetzt sauber pro Team-Paarung.",
   },
   {
-    icon: Sparkles,
-    title: "✨ Stabiler im Hintergrund",
-    text: "Feinschliff an Performance und Spielplan-Sync – alles fühlt sich noch flüssiger an.",
+    icon: MousePointerClick,
+    title: "👉 Größerer Schließen-Bereich",
+    text: "Das Kreuz im Länder-Detail-Sheet trifft sich jetzt auch auf dem Handy komfortabel (48×48 px Hitbox).",
   },
 ];
 

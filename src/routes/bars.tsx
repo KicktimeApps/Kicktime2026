@@ -12,7 +12,19 @@ import {
 } from "@/components/ui/select";
 import { MapPin, Navigation, Sparkles, CalendarClock } from "lucide-react";
 
-export const Route = createFileRoute("/bars")({ component: BarsPage });
+export const Route = createFileRoute("/bars")({
+  component: BarsPage,
+  head: () => ({
+    meta: [
+      { title: "Public-Viewing-Bars für die WM 2026 finden — KickTime" },
+      { name: "description", content: "Finde Bars und Public-Viewing-Locations für die FIFA WM 2026 in deiner Stadt – ideal, um Spiele gemeinsam mit Freunden zu schauen." },
+      { property: "og:title", content: "Public-Viewing-Bars für die WM 2026" },
+      { property: "og:description", content: "Bars und Locations für gemeinsames WM-2026-Schauen in deiner Stadt." },
+      { property: "og:url", content: "https://kicktime-planer.lovable.app/bars" },
+    ],
+    links: [{ rel: "canonical", href: "https://kicktime-planer.lovable.app/bars" }],
+  }),
+});
 
 function typeBadgeClasses(type: VenueType): string {
   switch (type) {
@@ -35,7 +47,7 @@ function BarsPage() {
 
   return (
     <div className="p-4 pb-6">
-      <h2 className="text-xl font-bold mb-1">Gastro-Finder</h2>
+      <h1 className="text-xl font-bold mb-1">Public-Viewing-Bars für die WM 2026</h1>
       <p className="text-xs text-muted-foreground mb-4">
         Public Viewing, Bars & Biergärten zur WM 2026 in Deutschland.
       </p>

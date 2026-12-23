@@ -17,7 +17,19 @@ import { Button } from "@/components/ui/button";
 import { Search, CalendarPlus } from "lucide-react";
 import { toast } from "sonner";
 
-export const Route = createFileRoute("/spiele")({ component: SpielePage });
+export const Route = createFileRoute("/spiele")({
+  component: SpielePage,
+  head: () => ({
+    meta: [
+      { title: "Alle WM-2026-Spiele in deiner Zeitzone — KickTime" },
+      { name: "description", content: "Kompletter Spielplan der FIFA WM 2026: Anstoßzeiten in deiner Zeitzone, Suche nach Team, Stadt oder Datum, Kalender-Export." },
+      { property: "og:title", content: "Alle WM-2026-Spiele in deiner Zeitzone" },
+      { property: "og:description", content: "Kompletter Spielplan mit Anstoßzeiten in deiner Zeitzone, Suche und Kalender-Export." },
+      { property: "og:url", content: "https://kicktime-planer.lovable.app/spiele" },
+    ],
+    links: [{ rel: "canonical", href: "https://kicktime-planer.lovable.app/spiele" }],
+  }),
+});
 
 function SpielePage() {
   const [q, setQ] = useState("");
@@ -77,7 +89,7 @@ function SpielePage() {
 
   return (
     <div className="p-4 pb-6 relative">
-      <h2 className="text-xl font-bold mb-3">Alle Spiele</h2>
+      <h1 className="text-xl font-bold mb-3">Alle Spiele der FIFA WM 2026</h1>
       <LiveNowBar onOpenMatch={(m) => setSelected(m)} />
       <div className="relative mb-4">
         <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />

@@ -4,6 +4,7 @@ import type { Match, MatchStage, Broadcaster } from "@/data/matches";
 import { KO_STATIC_OVERRIDES } from "@/data/ko-static";
 import { calculateTableStandings } from "@/lib/standings";
 import { applyTvOverride } from "@/lib/tv-overrides";
+import { isPlaceholderTeam } from "@/lib/ko-phase";
 
 export type MatchStatus = "scheduled" | "live" | "finished";
 
@@ -26,6 +27,11 @@ export type LiveUpdate = {
   utcTimestamp?: string;
   stadium?: string;
   city?: string;
+  /** Wenn gesetzt und der aktuelle Slot einen Platzhalter-Code trägt, werden
+   *  teamA/teamB durch echte Nationalcodes ersetzt. Echte Codes werden nie
+   *  überschrieben. */
+  teamA?: string;
+  teamB?: string;
 };
 
 type State = {
@@ -225,21 +231,41 @@ function applyUpdateInternal(
       ...(u.utcTimestamp !== undefined ? { utcTimestamp: u.utcTimestamp } : {}),
       ...(u.stadium !== undefined ? { stadium: u.stadium } : {}),
       ...(u.city !== undefined ? { city: u.city } : {}),
+      // Bracket-Upgrade: Platzhalter-Codes (z.B. "W:m-073|m-074", "1A") werden
+      // durch echte Nationalcodes ersetzt, sobald die API sie liefert. Echte
+      // Codes bleiben unangetastet — kein Team-Swap durch API-Fehlpayload.
+      ...(u.teamA && isPlaceholderTeam(cur.teamA) && !isPlaceholderTeam(u.teamA)
+        ? { teamA: u.teamA }
+        : {}),
+      ...(u.teamB && isPlaceholderTeam(cur.teamB) && !isPlaceholderTeam(u.teamB)
+        ? { teamB: u.teamB }
+        : {}),
     };
 
     // Guard: never demote a finished match back to live/scheduled via either
-    // path. Once a match has ended, the only legitimate score change is the
-    // final score itself — the status MUST stay "finished".
-    if (cur.status === "finished" && merged.status !== "finished") {
+    // path. Once a match has ended (with a real score), the only legitimate
+    // change is the final score itself — the status MUST stay "finished".
+    // Ausnahme: Wenn cur ein "Zombie"-finished ohne Score ist (z.B. Fehler-
+    // Payload), darf ein neues API-Update den Zustand wieder korrigieren.
+    // Ausnahme: Ein MANUELLER Override darf ein fälschlich als "finished"
+    // markiertes Spiel zurück in den Live-Modus schieben (z.B. wenn die API
+    // zu früh "beendet" meldet, das Spiel aber noch läuft / Nachspielzeit /
+    // Verlängerung). API-Updates dürfen finished nicht demoten.
+    const curFinishedWithScore = cur.status === "finished" && !!cur.score;
+    if (curFinishedWithScore && merged.status !== "finished" && source === "api") {
       merged.status = "finished";
       merged.liveScore = undefined;
       merged.matchMinute = undefined;
     }
+    if (source === "manual" && cur.status === "finished" && merged.status !== "finished") {
+      // Alten "Endstand" verwerfen — UI wartet wieder auf echte Endstand-API.
+      merged.score = undefined;
+    }
 
     // Guard: if the regulation+ET window has elapsed and the incoming update
-    // says "live", auto-promote to "finished". Prevents a stale manual
-    // override from pinning a match in the live state forever.
-    if (merged.status === "live") {
+    // says "live", auto-promote to "finished". Manuelle Overrides sind
+    // hiervon ausgenommen — der Admin weiß, dass das Spiel noch läuft.
+    if (merged.status === "live" && source === "api") {
       const endsAt = new Date(merged.utcTimestamp).getTime() + MATCH_DURATION_MS;
       if (Date.now() >= endsAt) {
         const finalScore = merged.liveScore ?? cur.liveScore ?? cur.score;
@@ -254,26 +280,17 @@ function applyUpdateInternal(
     const newSig = signatureOf(merged);
 
     if (source === "api") {
-      const incomingApiSig = signatureOf({
-        status: u.status ?? cur.status,
-        liveScore: u.liveScore ?? cur.liveScore,
-        matchMinute: u.matchMinute ?? cur.matchMinute,
-      });
-
-      // Manual override in place AND API hasn't changed since last poll → ignore stale broadcast.
-      if (cur.manualAt && cur.lastApiSignature === incomingApiSig) {
+      // Manual override in place → API-Updates komplett verwerfen.
+      // Der Lock wird nur durch clearLiveOverlay (Admin entfernt Override)
+      // oder finishMatchFromApi (offizielles Endergebnis) aufgehoben.
+      if (cur.manualAt) {
         return s;
-      }
-
-      // Record this API signature; if it's a real change, drop manual lock.
-      merged.lastApiSignature = incomingApiSig;
-      if (cur.manualAt && cur.lastApiSignature !== incomingApiSig) {
-        merged.manualAt = undefined;
       }
     } else {
       // Manual write: mark precedence.
       merged.manualAt = Date.now();
     }
+
 
     // Equality guard: no UI-visible change → skip set() entirely.
     if (
@@ -281,6 +298,8 @@ function applyUpdateInternal(
       cur.utcTimestamp === merged.utcTimestamp &&
       cur.stadium === merged.stadium &&
       cur.city === merged.city &&
+      cur.teamA === merged.teamA &&
+      cur.teamB === merged.teamB &&
       cur.manualAt === merged.manualAt &&
       cur.lastApiSignature === merged.lastApiSignature
     ) {

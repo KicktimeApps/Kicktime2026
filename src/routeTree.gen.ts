@@ -13,6 +13,7 @@ import { Route as TurnierRouteImport } from './routes/turnier'
 import { Route as TippsRouteImport } from './routes/tipps'
 import { Route as TabellenRouteImport } from './routes/tabellen'
 import { Route as SpieleRouteImport } from './routes/spiele'
+import { Route as SitemapDotxmlRouteImport } from './routes/sitemap[.]xml'
 import { Route as ProfilRouteImport } from './routes/profil'
 import { Route as BarsRouteImport } from './routes/bars'
 import { Route as IndexRouteImport } from './routes/index'
@@ -37,6 +38,11 @@ const SpieleRoute = SpieleRouteImport.update({
   path: '/spiele',
   getParentRoute: () => rootRouteImport,
 } as any)
+const SitemapDotxmlRoute = SitemapDotxmlRouteImport.update({
+  id: '/sitemap.xml',
+  path: '/sitemap.xml',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ProfilRoute = ProfilRouteImport.update({
   id: '/profil',
   path: '/profil',
@@ -57,6 +63,7 @@ export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/bars': typeof BarsRoute
   '/profil': typeof ProfilRoute
+  '/sitemap.xml': typeof SitemapDotxmlRoute
   '/spiele': typeof SpieleRoute
   '/tabellen': typeof TabellenRoute
   '/tipps': typeof TippsRoute
@@ -66,6 +73,7 @@ export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/bars': typeof BarsRoute
   '/profil': typeof ProfilRoute
+  '/sitemap.xml': typeof SitemapDotxmlRoute
   '/spiele': typeof SpieleRoute
   '/tabellen': typeof TabellenRoute
   '/tipps': typeof TippsRoute
@@ -76,6 +84,7 @@ export interface FileRoutesById {
   '/': typeof IndexRoute
   '/bars': typeof BarsRoute
   '/profil': typeof ProfilRoute
+  '/sitemap.xml': typeof SitemapDotxmlRoute
   '/spiele': typeof SpieleRoute
   '/tabellen': typeof TabellenRoute
   '/tipps': typeof TippsRoute
@@ -87,6 +96,7 @@ export interface FileRouteTypes {
     | '/'
     | '/bars'
     | '/profil'
+    | '/sitemap.xml'
     | '/spiele'
     | '/tabellen'
     | '/tipps'
@@ -96,6 +106,7 @@ export interface FileRouteTypes {
     | '/'
     | '/bars'
     | '/profil'
+    | '/sitemap.xml'
     | '/spiele'
     | '/tabellen'
     | '/tipps'
@@ -105,6 +116,7 @@ export interface FileRouteTypes {
     | '/'
     | '/bars'
     | '/profil'
+    | '/sitemap.xml'
     | '/spiele'
     | '/tabellen'
     | '/tipps'
@@ -115,6 +127,7 @@ export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   BarsRoute: typeof BarsRoute
   ProfilRoute: typeof ProfilRoute
+  SitemapDotxmlRoute: typeof SitemapDotxmlRoute
   SpieleRoute: typeof SpieleRoute
   TabellenRoute: typeof TabellenRoute
   TippsRoute: typeof TippsRoute
@@ -151,6 +164,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof SpieleRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/sitemap.xml': {
+      id: '/sitemap.xml'
+      path: '/sitemap.xml'
+      fullPath: '/sitemap.xml'
+      preLoaderRoute: typeof SitemapDotxmlRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/profil': {
       id: '/profil'
       path: '/profil'
@@ -179,6 +199,7 @@ const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   BarsRoute: BarsRoute,
   ProfilRoute: ProfilRoute,
+  SitemapDotxmlRoute: SitemapDotxmlRoute,
   SpieleRoute: SpieleRoute,
   TabellenRoute: TabellenRoute,
   TippsRoute: TippsRoute,
@@ -187,3 +208,13 @@ const rootRouteChildren: RootRouteChildren = {
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
   ._addFileTypes<FileRouteTypes>()
+
+import type { getRouter } from './router.tsx'
+import type { startInstance } from './start.ts'
+declare module '@tanstack/react-start' {
+  interface Register {
+    ssr: true
+    router: Awaited<ReturnType<typeof getRouter>>
+    config: Awaited<ReturnType<typeof startInstance.getOptions>>
+  }
+}

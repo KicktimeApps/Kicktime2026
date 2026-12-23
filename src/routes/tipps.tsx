@@ -12,9 +12,13 @@ import type { Match } from "@/data/matches";
 export const Route = createFileRoute("/tipps")({
   head: () => ({
     meta: [
-      { title: "Tipps · KickTime 2026" },
-      { name: "description", content: "Tippe deine WM-Spiele und verfolge deine Trefferquote." },
+      { title: "WM-2026-Tipprunde — deine Vorhersagen | KickTime" },
+      { name: "description", content: "Tippe die Ergebnisse der FIFA WM 2026, behalte deine Trefferquote im Blick und vergleiche deine offenen und abgeschlossenen Tipps." },
+      { property: "og:title", content: "WM-2026-Tipprunde — deine Vorhersagen" },
+      { property: "og:description", content: "Tippe FIFA-WM-2026-Ergebnisse und verfolge deine Trefferquote in einer persönlichen Tipprunde." },
+      { property: "og:url", content: "https://kicktime-planer.lovable.app/tipps" },
     ],
+    links: [{ rel: "canonical", href: "https://kicktime-planer.lovable.app/tipps" }],
   }),
   component: TippsPage,
 });
@@ -50,7 +54,7 @@ function TippsPage() {
     <div className="p-4 pb-6 space-y-5">
       <header className="flex items-center gap-2">
         <Trophy className="h-5 w-5 text-primary" />
-        <h2 className="text-xl font-bold">Deine Tipps</h2>
+        <h1 className="text-xl font-bold">Tipprunden zur FIFA WM 2026</h1>
       </header>
 
       {/* Stat card */}
