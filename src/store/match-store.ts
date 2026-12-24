@@ -2,6 +2,7 @@ import { create } from "zustand";
 import scheduleJson from "@/data/world_cup_2026_schedule.json";
 import type { Match, MatchStage, Broadcaster } from "@/data/matches";
 import { KO_STATIC_OVERRIDES } from "@/data/ko-static";
+import resultsJson from "@/data/ergebnisse.json";
 import { calculateTableStandings } from "@/lib/standings";
 import { applyTvOverride } from "@/lib/tv-overrides";
 import { isPlaceholderTeam } from "@/lib/ko-phase";
@@ -56,11 +57,14 @@ type Actions = {
 
 const MATCH_DURATION_MS = 115 * 60 * 1000;
 
-/**
- * Seed the store from the static FIFA 2026 schedule JSON. This is the single
- * source of truth for fixture, venue, kickoff and broadcaster data. Live
- * scores are merged in via `applyLiveUpdate` from `services/footballApi`.
- */
+const RESULTS = resultsJson as Record<
+  string,
+  Pick<Match, "teamA" | "teamB" | "utcTimestamp" | "stadium" | "city"> & {
+    score: { a: number; b: number };
+  }
+>;
+
+/** Spielplan (Anstoß, Ort, Sender) plus die fest eingebauten Endergebnisse. */
 function seed(): Record<string, RuntimeMatch> {
   const out: Record<string, RuntimeMatch> = {};
   for (const raw of scheduleJson as Array<Omit<Match, "status"> & { broadcasters?: Broadcaster[] }>) {
@@ -74,7 +78,9 @@ function seed(): Record<string, RuntimeMatch> {
       broadcaster: merged.broadcaster as Broadcaster,
       broadcasters: merged.broadcasters as Broadcaster[] | undefined,
       hostCountry: merged.hostCountry as Match["hostCountry"],
-      status: "scheduled",
+      // Endstand der WM, fest eingebaut (Daten: OpenLigaDB, ODbL 1.0) – kein Server nötig.
+      ...RESULTS[raw.id],
+      status: RESULTS[raw.id] ? "finished" : "scheduled",
     };
     const m = applyTvOverride(base);
     out[m.id] = m;

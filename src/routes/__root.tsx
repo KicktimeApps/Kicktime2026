@@ -21,13 +21,9 @@ import { WhatsNewModal } from "@/components/whats-new/WhatsNewModal";
 import { APP_VERSION } from "@/lib/version";
 import { useAppStore } from "@/store/app-store";
 import { useLiveClock } from "@/hooks/useLiveClock";
-import { useLiveSimulation } from "@/hooks/useLiveSimulation";
-import { useLiveApi } from "@/hooks/useLiveApi";
-import { useAlarmScheduler } from "@/hooks/useAlarmScheduler";
 import { runScheduleAudit } from "@/lib/scheduleAudit";
 import { applyAccentTheme, type AccentThemeId } from "@/lib/accent-themes";
-import { sendPing } from "@/lib/telemetry";
-import { logError } from "@/lib/error-log";
+import { cleanupOldData } from "@/lib/cleanup";
 
 import appCss from "../styles.css?url";
 
@@ -68,17 +64,17 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1, viewport-fit=cover" },
-      { title: "KickTime 2026 — FIFA WM-Planer für deine Zeitzone" },
-      { name: "description", content: "Plane die FIFA WM 2026 nach deiner Zeitzone, deinen Teams und deinen freien Abenden – mit Live-Spielplan, Tabellen und K.-o.-Baum." },
+      { title: "KickTime 2026 — inoffizieller Rückblick zur WM 2026" },
+      { name: "description", content: "Alle 104 Spiele der Fußball-WM 2026 im Rückblick: Ergebnisse, Tabellen und K.-o.-Baum. Privates Fan-Projekt ohne Verbindung zur FIFA." },
       { name: "theme-color", content: "#0b1018" },
       { property: "og:site_name", content: "KickTime 2026" },
-      { property: "og:title", content: "KickTime 2026 — FIFA WM-Planer für deine Zeitzone" },
-      { name: "twitter:title", content: "KickTime 2026 — FIFA WM-Planer für deine Zeitzone" },
-      { property: "og:description", content: "Plane die FIFA WM 2026 nach deiner Zeitzone, deinen Teams und deinen freien Abenden." },
-      { name: "twitter:description", content: "Plane die FIFA WM 2026 nach deiner Zeitzone, deinen Teams und deinen freien Abenden." },
-      { property: "og:image", content: "https://storage.googleapis.com/gpt-engineer-file-uploads/attachments/og-images/a8cf072a-fd02-4e05-b180-3bd76243d478" },
-      { name: "twitter:image", content: "https://storage.googleapis.com/gpt-engineer-file-uploads/attachments/og-images/a8cf072a-fd02-4e05-b180-3bd76243d478" },
-      { name: "twitter:card", content: "summary_large_image" },
+      { property: "og:title", content: "KickTime 2026 — inoffizieller Rückblick zur WM 2026" },
+      { name: "twitter:title", content: "KickTime 2026 — inoffizieller Rückblick zur WM 2026" },
+      { property: "og:description", content: "Alle 104 Spiele der Fußball-WM 2026 im Rückblick: Ergebnisse, Tabellen und K.-o.-Baum. Privates Fan-Projekt ohne Verbindung zur FIFA." },
+      { name: "twitter:description", content: "Alle 104 Spiele der Fußball-WM 2026 im Rückblick: Ergebnisse, Tabellen und K.-o.-Baum. Privates Fan-Projekt ohne Verbindung zur FIFA." },
+      { property: "og:image", content: "https://app.kicktime2026.de/app-icon.jpeg" },
+      { name: "twitter:image", content: "https://app.kicktime2026.de/app-icon.jpeg" },
+      { name: "twitter:card", content: "summary" },
       { property: "og:type", content: "website" },
     ],
     links: [
@@ -94,8 +90,8 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
           "@context": "https://schema.org",
           "@type": "WebSite",
           name: "KickTime 2026",
-          url: "https://kicktime-planer.lovable.app",
-          description: "FIFA WM 2026 Planer: Spielplan in deiner Zeitzone, Tabellen, K.-o.-Baum, Tipprunden und Public Viewing.",
+          url: "https://app.kicktime2026.de",
+          description: "Inoffizieller Rückblick zur Fußball-WM 2026: Ergebnisse, Tabellen und K.-o.-Baum.",
         }),
       },
       {
@@ -104,8 +100,8 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
           "@context": "https://schema.org",
           "@type": "Organization",
           name: "KickTime 2026",
-          url: "https://kicktime-planer.lovable.app",
-          logo: "https://kicktime-planer.lovable.app/app-icon.jpeg",
+          url: "https://app.kicktime2026.de",
+          logo: "https://app.kicktime2026.de/app-icon.jpeg",
         }),
       },
     ],
@@ -180,34 +176,9 @@ function RootComponent() {
 
 
   useLiveClock();
-  useLiveSimulation();
-  useLiveApi();
-  useAlarmScheduler();
+  useEffect(() => cleanupOldData(), []);
   useEffect(() => {
     if (import.meta.env.DEV) runScheduleAudit();
-  }, []);
-  useEffect(() => {
-    if (!appReady) return;
-    sendPing(true);
-    const id = window.setInterval(() => sendPing(), 5 * 60 * 1000);
-    return () => window.clearInterval(id);
-  }, [appReady]);
-  useEffect(() => {
-    if (typeof window === "undefined") return;
-    const onErr = (ev: ErrorEvent) => {
-      logError("render", ev.message || "unknown window error", { url: ev.filename });
-    };
-    const onRej = (ev: PromiseRejectionEvent) => {
-      const r = ev.reason;
-      const msg = r instanceof Error ? r.message : typeof r === "string" ? r : "unhandled rejection";
-      logError("system", msg);
-    };
-    window.addEventListener("error", onErr);
-    window.addEventListener("unhandledrejection", onRej);
-    return () => {
-      window.removeEventListener("error", onErr);
-      window.removeEventListener("unhandledrejection", onRej);
-    };
   }, []);
   useEffect(() => {
     if (location.pathname !== "/spiele") {

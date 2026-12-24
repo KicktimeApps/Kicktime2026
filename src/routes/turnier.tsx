@@ -10,12 +10,12 @@ export const Route = createFileRoute("/turnier")({
   head: () => ({
     meta: [
       { title: "K.-o.-Baum & Turnier-Status der WM 2026 — KickTime" },
-      { name: "description", content: "K.-o.-Baum der FIFA WM 2026 vom Sechzehntelfinale bis zum Finale plus Live-Status jedes Teams — wer ist noch dabei, wer ausgeschieden?" },
+      { name: "description", content: "K.-o.-Baum der WM 2026 vom Sechzehntelfinale bis zum Finale plus Live-Status jedes Teams — wer ist noch dabei, wer ausgeschieden?" },
       { property: "og:title", content: "WM 2026 K.-o.-Baum & Team-Status" },
-      { property: "og:description", content: "K.-o.-Runden und Team-Status der FIFA WM 2026 – live aktualisiert." },
-      { property: "og:url", content: "https://kicktime-planer.lovable.app/turnier" },
+      { property: "og:description", content: "K.-o.-Runden und Team-Status der WM 2026 – live aktualisiert." },
+      { property: "og:url", content: "https://app.kicktime2026.de/turnier" },
     ],
-    links: [{ rel: "canonical", href: "https://kicktime-planer.lovable.app/turnier" }],
+    links: [{ rel: "canonical", href: "https://app.kicktime2026.de/turnier" }],
   }),
   component: TurnierPage,
 });

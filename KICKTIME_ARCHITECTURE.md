@@ -1,3 +1,5 @@
+> **Veraltet seit Version 8.0.0 (Dezember 2026):** Die App ist ein Rückblick ohne Server. Supabase, Statistik, Push und Admin-Bereich gibt es nicht mehr. Dieses Dokument beschreibt den Stand während der WM.
+
 # 📖 KICKTIME_ARCHITECTURE.md
 
 **System- & Entwickler-Handbuch für KickTime**

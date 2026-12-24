@@ -54,7 +54,7 @@ export function addMatchToCalendar(match: Match): void {
       : "Finale";
   const phaseLabel = match.stage === "group" ? "Gruppenphase" : "K.-o.-Runde";
   const summary = `${a.flag} ${a.name} vs ${b.name} ${b.flag} (${stageLabel})`;
-  const description = `FIFA WM 2026 · ${phaseLabel}\\nÜbertragung: ${broadcasters}\\nStadion: ${match.stadium}, ${match.city}`;
+  const description = `WM 2026 · ${phaseLabel}\\nÜbertragung: ${broadcasters}\\nStadion: ${match.stadium}, ${match.city}`;
   const location = `${match.stadium}, ${match.city}`;
   const uid = `${match.id}@kicktime-2026`;
 

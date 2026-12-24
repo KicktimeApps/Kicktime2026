@@ -16,33 +16,29 @@ import {
 } from "@/components/ui/alert-dialog";
 import { formatHourLabel } from "@/lib/time";
 import { REAL_TEAMS as TEAMS } from "@/data/teams";
-import { detectPushSupport, requestPushPermission } from "@/lib/notifications";
 import { ACCENT_THEMES } from "@/lib/accent-themes";
 
 import { motion } from "framer-motion";
 
 import { toast } from "sonner";
 import {
-  RotateCcw, Eye, Clock, Users, Moon, Sun, Bell, Trash2, ExternalLink, Timer, Shirt,
+  RotateCcw, Eye, Clock, Users, Moon, Sun, Trash2, Timer, Shirt,
 } from "lucide-react";
 
 import { APP_VERSION } from "@/lib/version";
-import { useRef, useState } from "react";
-import { haptics } from "@/lib/haptics";
-import { AdminPanel } from "@/components/admin/AdminPanel";
 
 export const Route = createFileRoute("/profil")({
   component: ProfilPage,
   head: () => ({
     meta: [
       { title: "Profil & Einstellungen — KickTime 2026" },
-      { name: "description", content: "Passe KickTime an: Zeitzone, Lieblings- und interessante Teams, Benachrichtigungen und Spoiler-Schutz für die FIFA WM 2026." },
+      { name: "description", content: "Passe KickTime an: Zeitzone, Lieblings- und interessante Teams und Spoiler-Schutz für die WM 2026." },
       { property: "og:title", content: "KickTime 2026 — Profil & Einstellungen" },
-      { property: "og:description", content: "Zeitzone, Lieblingsteams, Benachrichtigungen und Spoiler-Schutz einstellen." },
-      { property: "og:url", content: "https://kicktime-planer.lovable.app/profil" },
+      { property: "og:description", content: "Zeitzone, Lieblingsteams und Spoiler-Schutz einstellen." },
+      { property: "og:url", content: "https://app.kicktime2026.de/profil" },
       { name: "robots", content: "noindex" },
     ],
-    links: [{ rel: "canonical", href: "https://kicktime-planer.lovable.app/profil" }],
+    links: [{ rel: "canonical", href: "https://app.kicktime2026.de/profil" }],
   }),
 });
 
@@ -161,80 +157,6 @@ function ProfilPage() {
 
 
         <div className="md:break-inside-avoid md:mb-5">
-          <Card icon={<Bell className="h-4 w-4" />} title="Push-Benachrichtigungen">
-            <div className="flex items-center justify-between">
-              <p className="text-xs text-muted-foreground pr-3">
-                Match-Erinnerungen 15 Minuten vor Anpfiff.
-              </p>
-              <Switch
-                checked={s.pushEnabled}
-                onCheckedChange={async (v) => {
-                  if (!v) {
-                    s.setPushEnabled(false);
-                    toast("Push deaktiviert");
-                    return;
-                  }
-                  const support = detectPushSupport();
-                  if (support === "unsupported") {
-                    toast.error("Push nicht unterstützt", {
-                      description: "Dein Browser unterstützt keine Web-Benachrichtigungen.",
-                    });
-                    return;
-                  }
-                  if (support === "ios-needs-pwa") {
-                    toast.error("Auf dem iPhone zuerst zum Home-Bildschirm hinzufügen", {
-                      description:
-                        "Safari → Teilen → 'Zum Home-Bildschirm'. Push funktioniert nur in der installierten App.",
-                      duration: 8000,
-                    });
-                    return;
-                  }
-                  const result = await requestPushPermission();
-                  if (result === "granted") {
-                    s.setPushEnabled(true);
-                    toast.success("Push aktiviert", {
-                      description: "Wir wecken dich rechtzeitig vor Anpfiff.",
-                    });
-                  } else if (result === "denied") {
-                    toast.error("Berechtigung verweigert", {
-                      description: "Erlaube Benachrichtigungen in den Browser-Einstellungen.",
-                      duration: 7000,
-                    });
-                  } else {
-                    toast("Berechtigung ausstehend");
-                  }
-                }}
-              />
-            </div>
-            <p className="mt-2 text-[10px] text-muted-foreground leading-relaxed">
-              iPhone: nur als installierte App (iOS 16.4+). Android/Desktop: direkt im Browser.
-            </p>
-
-            <div className={`mt-3 pt-3 border-t border-border/50 pl-3 border-l-2 ${s.pushEnabled ? "border-l-primary/40" : "border-l-border"}`}>
-              <div className="flex items-center justify-between">
-                <div className="pr-3">
-                  <p className={`text-xs font-medium ${!s.pushEnabled ? "opacity-50" : ""}`}>
-                    Automatisch für Favoriten
-                  </p>
-                  <p className={`text-[11px] text-muted-foreground leading-snug ${!s.pushEnabled ? "opacity-50" : ""}`}>
-                    Aktiviert automatisch die Erinnerungs-Glocke für alle Spiele deiner Favoriten-Teams.
-                  </p>
-                </div>
-                <Switch
-                  checked={s.autoAlarmFavorites}
-                  disabled={!s.pushEnabled}
-                  onCheckedChange={(v) => {
-                    s.setAutoAlarmFavorites(v);
-                    toast(v ? "Auto-Erinnerung für Favoriten aktiviert" : "Auto-Erinnerung deaktiviert");
-                  }}
-                />
-              </div>
-            </div>
-          </Card>
-        </div>
-
-
-        <div className="md:break-inside-avoid md:mb-5">
           <Card icon={<Users className="h-4 w-4" />} title="Teams">
             <p className="text-[11px] text-muted-foreground mb-3 leading-snug">
               Tippe: 1× <span className="text-primary font-semibold">Favorit</span> ·
@@ -307,7 +229,7 @@ function ProfilPage() {
               <AlertDialogTitle>Wirklich alle Daten löschen?</AlertDialogTitle>
               <AlertDialogDescription>
                 Diese Aktion kann nicht rückgängig gemacht werden. Alle Favoriten,
-                Wecker und Einstellungen gehen verloren.
+                Tipps und Einstellungen gehen verloren.
               </AlertDialogDescription>
             </AlertDialogHeader>
             <AlertDialogFooter>
@@ -340,51 +262,37 @@ function ProfilPage() {
       <p className="text-center text-[10px] text-muted-foreground pt-2">
         KickTime 2026 · Made by Phantom Studios
       </p>
-      <VersionLine />
-      <p className="text-center text-[10px] text-muted-foreground/50 -mt-3">
-        <a
-          href="https://kicktime2026.de"
-          target="_blank"
-          rel="external noopener noreferrer"
-          onClick={(e) => {
-            e.preventDefault();
-            openExternalLink("https://kicktime2026.de");
-          }}
-          className="underline hover:text-muted-foreground transition-colors inline-flex items-center gap-0.5"
-        >
-          Datenschutz & Impressum <ExternalLink className="h-2.5 w-2.5" />
-        </a>
+      <p className="text-center text-[10px] text-muted-foreground/70 -mt-3">Version {APP_VERSION}</p>
+      <p className="mx-auto max-w-sm text-center text-[11px] leading-relaxed text-muted-foreground">
+        Inoffizielles, privates Fan-Projekt ohne Verbindung zur FIFA.
+        <br />
+        Daten von{" "}
+        <LegalLink href="https://www.openligadb.de">OpenLigaDB</LegalLink>, lizenziert unter{" "}
+        <LegalLink href="https://opendatacommons.org/licenses/odbl/1-0/">ODbL 1.0</LegalLink>
+      </p>
+      <p className="text-center text-[11px] text-muted-foreground">
+        <LegalLink href="https://kicktime2026.de/impressum">Impressum</LegalLink>
+        {" · "}
+        <LegalLink href="https://kicktime2026.de/datenschutz">Datenschutz</LegalLink>
       </p>
     </div>
   );
 }
 
-function VersionLine() {
-  const [open, setOpen] = useState(false);
-  const tapsRef = useRef<{ count: number; last: number }>({ count: 0, last: 0 });
-  const onTap = () => {
-    const now = Date.now();
-    const r = tapsRef.current;
-    if (now - r.last > 1500) r.count = 0;
-    r.count += 1;
-    r.last = now;
-    if (r.count >= 5) {
-      r.count = 0;
-      haptics.success();
-      setOpen(true);
-    }
-  };
+function LegalLink({ href, children }: { href: string; children: React.ReactNode }) {
   return (
-    <>
-      <button
-        type="button"
-        onClick={onTap}
-        className="block mx-auto text-center text-[10px] text-muted-foreground/70 -mt-3 hover:text-muted-foreground transition-colors"
-      >
-        Version {APP_VERSION}
-      </button>
-      <AdminPanel open={open} onClose={() => setOpen(false)} />
-    </>
+    <a
+      href={href}
+      target="_blank"
+      rel="external noopener noreferrer"
+      onClick={(e) => {
+        e.preventDefault();
+        openExternalLink(href);
+      }}
+      className="underline hover:text-foreground transition-colors"
+    >
+      {children}
+    </a>
   );
 }
 

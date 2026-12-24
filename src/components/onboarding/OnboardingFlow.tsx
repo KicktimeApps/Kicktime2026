@@ -164,8 +164,9 @@ function WelcomeStep({ onStart }: { onStart: () => void }) {
         KickTime <span className="text-primary">2026</span>
       </h1>
       <p className="text-sm text-muted-foreground leading-relaxed max-w-xs mb-6">
-        Verpasse kein wichtiges WM-Spiel mehr trotz Zeitverschiebung.
-        Dein persönlicher, spoilerfreier WM-Planer, angepasst an DEINEN Alltag.
+        Die WM 2026 im Rückblick: alle 104 Spiele, Tabellen und der K.-o.-Baum –
+        auf Wunsch ohne Spoiler.
+        <span className="mt-2 block text-xs">Inoffizielle Fan-App ohne Verbindung zur FIFA</span>
       </p>
 
       <div className="w-full space-y-2.5 mb-6">
@@ -226,7 +227,7 @@ function TeamsStep({
       <TeamBlock
         kind="favorite"
         title="1. Deine absoluten Favoriten"
-        subtitle="Spiele dieser Teams landen ganz oben auf deinem Dashboard und wir erinnern dich rechtzeitig."
+        subtitle="Spiele dieser Teams landen ganz oben auf deinem Dashboard."
         favoriteTeams={favoriteTeams}
         interestingTeams={interestingTeams}
         onTap={toggleFavorite}

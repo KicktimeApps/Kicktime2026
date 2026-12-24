@@ -4,6 +4,10 @@ A personal World Cup 2026 planner. Because the tournament is played across the U
 
 > Also works great for anyone in any time zone: every kickoff is shown in your local time.
 
+> **Status (December 2026):** The World Cup is over. Since version 8.0.0 the app is a **static look back**: all 104 final results are built in (`src/data/ergebnisse.json`), there is **no server, no database, no statistics, no push and no admin area** any more, and no environment variables are needed to build. Sections below that describe those parts are history.
+>
+> Unofficial, private fan project, not affiliated with FIFA. Match data from [OpenLigaDB](https://www.openligadb.de), licensed under [ODbL 1.0](https://opendatacommons.org/licenses/odbl/1-0/).
+
 ## The idea
 
 At the start you tell the app two things:

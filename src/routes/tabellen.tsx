@@ -12,7 +12,6 @@ import {
 import { useMatchStore, selectMatchList } from "@/store/match-store";
 import { MatchCard } from "@/components/match/MatchCard";
 import { MatchDetailSheet } from "@/components/match/MatchDetailSheet";
-import { AlarmBell } from "@/components/match/AlarmBell";
 import { Button } from "@/components/ui/button";
 import { addMatchToCalendar } from "@/lib/calendar";
 import { haptics } from "@/lib/haptics";
@@ -25,12 +24,12 @@ export const Route = createFileRoute("/tabellen")({
   head: () => ({
     meta: [
       { title: "Live-Gruppentabellen der WM 2026 — KickTime" },
-      { name: "description", content: "Aktuelle Gruppentabellen der FIFA WM 2026 mit Live-Updates, Punkten, Torverhältnis und den nächsten Partien jeder Gruppe." },
+      { name: "description", content: "Aktuelle Gruppentabellen der WM 2026 mit Live-Updates, Punkten, Torverhältnis und den nächsten Partien jeder Gruppe." },
       { property: "og:title", content: "WM 2026 — Live-Gruppentabellen" },
-      { property: "og:description", content: "Live-Tabellen aller Gruppen der FIFA WM 2026 mit Punkten und Torverhältnis." },
-      { property: "og:url", content: "https://kicktime-planer.lovable.app/tabellen" },
+      { property: "og:description", content: "Live-Tabellen aller Gruppen der WM 2026 mit Punkten und Torverhältnis." },
+      { property: "og:url", content: "https://app.kicktime2026.de/tabellen" },
     ],
-    links: [{ rel: "canonical", href: "https://kicktime-planer.lovable.app/tabellen" }],
+    links: [{ rel: "canonical", href: "https://app.kicktime2026.de/tabellen" }],
   }),
 });
 
@@ -176,7 +175,6 @@ function TabellenPage() {
                   >
                     <CalendarPlus className="h-3 w-3 mr-1" /> Zum Kalender hinzufügen
                   </Button>
-                  <AlarmBell match={m} />
                 </div>
               </MatchCard>
             ))}

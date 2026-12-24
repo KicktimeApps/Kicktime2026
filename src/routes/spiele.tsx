@@ -10,7 +10,6 @@ import { addMatchToCalendar } from "@/lib/calendar";
 import { haptics } from "@/lib/haptics";
 import { MatchCard } from "@/components/match/MatchCard";
 import { MatchDetailSheet } from "@/components/match/MatchDetailSheet";
-import { AlarmBell } from "@/components/match/AlarmBell";
 import { LiveNowBar } from "@/components/match/LiveNowBar";
 import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
@@ -22,12 +21,12 @@ export const Route = createFileRoute("/spiele")({
   head: () => ({
     meta: [
       { title: "Alle WM-2026-Spiele in deiner Zeitzone — KickTime" },
-      { name: "description", content: "Kompletter Spielplan der FIFA WM 2026: Anstoßzeiten in deiner Zeitzone, Suche nach Team, Stadt oder Datum, Kalender-Export." },
+      { name: "description", content: "Kompletter Spielplan der WM 2026: Anstoßzeiten in deiner Zeitzone, Suche nach Team, Stadt oder Datum, Kalender-Export." },
       { property: "og:title", content: "Alle WM-2026-Spiele in deiner Zeitzone" },
       { property: "og:description", content: "Kompletter Spielplan mit Anstoßzeiten in deiner Zeitzone, Suche und Kalender-Export." },
-      { property: "og:url", content: "https://kicktime-planer.lovable.app/spiele" },
+      { property: "og:url", content: "https://app.kicktime2026.de/spiele" },
     ],
-    links: [{ rel: "canonical", href: "https://kicktime-planer.lovable.app/spiele" }],
+    links: [{ rel: "canonical", href: "https://app.kicktime2026.de/spiele" }],
   }),
 });
 
@@ -89,7 +88,7 @@ function SpielePage() {
 
   return (
     <div className="p-4 pb-6 relative">
-      <h1 className="text-xl font-bold mb-3">Alle Spiele der FIFA WM 2026</h1>
+      <h1 className="text-xl font-bold mb-3">Alle Spiele der WM 2026</h1>
       <LiveNowBar onOpenMatch={(m) => setSelected(m)} />
       <div className="relative mb-4">
         <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
@@ -140,7 +139,6 @@ function SpielePage() {
                         >
                           <CalendarPlus className="h-3 w-3 mr-1" /> Zum Kalender hinzufügen
                         </Button>
-                        <AlarmBell match={m} />
                       </div>
                     </MatchCard>
                   </div>

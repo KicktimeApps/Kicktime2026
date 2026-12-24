@@ -1,7 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
 import type {} from "@tanstack/react-start";
 
-const BASE_URL = "https://kicktime-planer.lovable.app";
+const BASE_URL = "https://app.kicktime2026.de";
 
 interface SitemapEntry {
   path: string;
@@ -19,7 +19,6 @@ export const Route = createFileRoute("/sitemap.xml")({
           { path: "/tabellen", changefreq: "daily", priority: "0.8" },
           { path: "/turnier", changefreq: "weekly", priority: "0.8" },
           { path: "/tipps", changefreq: "weekly", priority: "0.6" },
-          { path: "/bars", changefreq: "monthly", priority: "0.5" },
           { path: "/profil", changefreq: "monthly", priority: "0.3" },
         ];
 

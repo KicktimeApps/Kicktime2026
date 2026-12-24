@@ -1,26 +1,22 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { useEffect, useMemo, useState } from "react";
+import { useMemo, useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { Tabs, TabsList, TabsTrigger, TabsContent } from "@/components/ui/tabs";
 import { Button } from "@/components/ui/button";
-import { Switch } from "@/components/ui/switch";
 import { useAppStore } from "@/store/app-store";
 import { useMatchStore, selectMatchList } from "@/store/match-store";
 import { categorizeMatches } from "@/lib/categorize";
 import { MatchCard } from "@/components/match/MatchCard";
 import { MatchDetailSheet } from "@/components/match/MatchDetailSheet";
-import { AlarmBell } from "@/components/match/AlarmBell";
 import { LiveNowBar } from "@/components/match/LiveNowBar";
 import { TournamentCountdown } from "@/components/dashboard/TournamentCountdown";
 import { HallOfFameBanner } from "@/components/dashboard/HallOfFameBanner";
 import { WinnerCelebrationOverlay } from "@/components/endgame/WinnerCelebrationOverlay";
 import { useTournamentWinner } from "@/hooks/useTournamentWinner";
-import { FeedbackModal } from "@/components/feedback/FeedbackModal";
-import { incrementOpenCount, shouldShowFeedback, markFeedbackShown } from "@/lib/open-counter";
 import type { Match } from "@/data/matches";
 import { getLocalParts } from "@/lib/time";
 import { toast } from "sonner";
-import { CalendarPlus, BellRing, Sparkles, CheckCircle2, CalendarDays } from "lucide-react";
+import { CalendarPlus, Sparkles, CheckCircle2, CalendarDays } from "lucide-react";
 import { addMatchToCalendar } from "@/lib/calendar";
 import { haptics } from "@/lib/haptics";
 
@@ -31,10 +27,10 @@ export const Route = createFileRoute("/")({
       { title: "KickTime 2026 — Dein WM-Dashboard mit Live-Phase" },
       { name: "description", content: "Dein persönliches WM-2026-Dashboard: laufende Turnier-Phase, Empfehlungen für deine Teams und Countdown bis zum Anpfiff." },
       { property: "og:title", content: "KickTime 2026 — Dein WM-Dashboard" },
-      { property: "og:description", content: "Laufende Turnier-Phase, persönliche Empfehlungen und Countdown zur FIFA WM 2026." },
-      { property: "og:url", content: "https://kicktime-planer.lovable.app/" },
+      { property: "og:description", content: "Laufende Turnier-Phase, persönliche Empfehlungen und Countdown zur WM 2026." },
+      { property: "og:url", content: "https://app.kicktime2026.de/" },
     ],
-    links: [{ rel: "canonical", href: "https://kicktime-planer.lovable.app/" }],
+    links: [{ rel: "canonical", href: "https://app.kicktime2026.de/" }],
   }),
 });
 
@@ -119,17 +115,6 @@ function Dashboard() {
   const [selected, setSelected] = useState<Match | null>(null);
   const showCountdown = useAppStore((s) => s.showCountdown);
 
-  const [feedbackOpen, setFeedbackOpen] = useState(false);
-  useEffect(() => {
-    const count = incrementOpenCount();
-    if (shouldShowFeedback(count)) {
-      markFeedbackShown(count);
-      // small delay so it doesn't fight with WhatsNew / splash
-      const t = setTimeout(() => setFeedbackOpen(true), 1500);
-      return () => clearTimeout(t);
-    }
-  }, []);
-
   const winner = useTournamentWinner();
 
   return (
@@ -204,7 +189,6 @@ function Dashboard() {
                     >
                       <CalendarPlus className="h-4 w-4 mr-1.5" /> Zum Kalender hinzufügen
                     </Button>
-                    <AlarmBell match={m} />
                   </div>
                 )}
               />
@@ -222,7 +206,6 @@ function Dashboard() {
               matches={cats.nightShift}
               onSelect={setSelected}
               indicator="night"
-              footer={(m) => <AlarmRow match={m} />}
             />
           </Section>
         </TabsContent>
@@ -247,7 +230,6 @@ function Dashboard() {
               matches={specialSorted}
               onSelect={setSelected}
               indicator={null}
-              footer={(m) => <AlarmRow match={m} />}
             />
           </Section>
         </TabsContent>
@@ -255,7 +237,6 @@ function Dashboard() {
       </Tabs>
 
       <MatchDetailSheet match={selected} open={!!selected} onOpenChange={(v) => !v && setSelected(null)} />
-      <FeedbackModal open={feedbackOpen} onClose={() => setFeedbackOpen(false)} />
     </div>
   );
 }
@@ -331,39 +312,6 @@ function Stream({
           </motion.div>
         ))}
       </AnimatePresence>
-    </div>
-  );
-}
-
-function AlarmRow({ match }: { match: Match }) {
-  const armed = useAppStore((s) => !!s.alarms[match.id]);
-  const toggle = useAppStore((s) => s.toggleAlarm);
-  const local = getLocalParts(match.utcTimestamp);
-  // 15 min before kickoff
-  const kickoffMin = (parseInt(local.timeStr.split(":")[0], 10) * 60 + parseInt(local.timeStr.split(":")[1], 10)) - 15;
-  const wh = String(Math.floor(((kickoffMin + 1440) % 1440) / 60)).padStart(2, "0");
-  const wm = String(((kickoffMin + 1440) % 1440) % 60).padStart(2, "0");
-  return (
-    <div className="flex items-center justify-between rounded-xl bg-accent/10 border border-accent/30 px-3 py-2.5">
-      <div className="flex items-center gap-2">
-        <BellRing className="h-4 w-4 text-accent" />
-        <div className="text-xs">
-          <div className="font-semibold">WM-Wecker</div>
-          <div className="text-muted-foreground">Erinnerung um {wh}:{wm}</div>
-        </div>
-      </div>
-      <Switch
-        checked={armed}
-        onCheckedChange={(v) => {
-          toggle(match.id);
-          if (v) {
-            toast.success(`Wecker für ${wh}:${wm} Uhr gestellt!`, {
-              description: "Wir senden dir eine Push-Nachricht vor Anpfiff.",
-            });
-          }
-        }}
-        onClick={(e) => e.stopPropagation()}
-      />
     </div>
   );
 }

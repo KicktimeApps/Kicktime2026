@@ -1,0 +1,1146 @@
+{
+ "m-001": {
+  "teamA": "MEX",
+  "teamB": "RSA",
+  "score": {
+   "a": 2,
+   "b": 0
+  },
+  "utcTimestamp": "2026-06-11T19:00:00.000Z",
+  "stadium": "Estadio Azteca",
+  "city": "Mexiko-Stadt"
+ },
+ "m-002": {
+  "teamA": "KOR",
+  "teamB": "CZE",
+  "score": {
+   "a": 2,
+   "b": 1
+  },
+  "utcTimestamp": "2026-06-12T02:00:00.000Z",
+  "stadium": "Estadio Akron",
+  "city": "Guadalajara"
+ },
+ "m-003": {
+  "teamA": "CAN",
+  "teamB": "BIH",
+  "score": {
+   "a": 1,
+   "b": 1
+  },
+  "utcTimestamp": "2026-06-12T19:00:00.000Z",
+  "stadium": "BMO Field",
+  "city": "Toronto"
+ },
+ "m-004": {
+  "teamA": "USA",
+  "teamB": "PAR",
+  "score": {
+   "a": 4,
+   "b": 1
+  },
+  "utcTimestamp": "2026-06-13T01:00:00.000Z",
+  "stadium": "SoFi Stadium",
+  "city": "Inglewood"
+ },
+ "m-006": {
+  "teamA": "AUS",
+  "teamB": "TUR",
+  "score": {
+   "a": 2,
+   "b": 0
+  },
+  "utcTimestamp": "2026-06-14T04:00:00.000Z",
+  "stadium": "BC Place",
+  "city": "Vancouver"
+ },
+ "m-008": {
+  "teamA": "QAT",
+  "teamB": "SUI",
+  "score": {
+   "a": 1,
+   "b": 1
+  },
+  "utcTimestamp": "2026-06-13T19:00:00.000Z",
+  "stadium": "Levi's Stadium",
+  "city": "Santa Clara"
+ },
+ "m-007": {
+  "teamA": "BRA",
+  "teamB": "MAR",
+  "score": {
+   "a": 1,
+   "b": 1
+  },
+  "utcTimestamp": "2026-06-13T22:00:00.000Z",
+  "stadium": "MetLife Stadium",
+  "city": "East Rutherford"
+ },
+ "m-005": {
+  "teamA": "HAI",
+  "teamB": "SCO",
+  "score": {
+   "a": 0,
+   "b": 1
+  },
+  "utcTimestamp": "2026-06-14T01:00:00.000Z",
+  "stadium": "Gillette Stadium",
+  "city": "Foxborough"
+ },
+ "m-010": {
+  "teamA": "GER",
+  "teamB": "CUW",
+  "score": {
+   "a": 7,
+   "b": 1
+  },
+  "utcTimestamp": "2026-06-14T17:00:00.000Z",
+  "stadium": "NRG Stadium",
+  "city": "Houston"
+ },
+ "m-011": {
+  "teamA": "NED",
+  "teamB": "JPN",
+  "score": {
+   "a": 2,
+   "b": 2
+  },
+  "utcTimestamp": "2026-06-14T20:00:00.000Z",
+  "stadium": "AT&T Stadium",
+  "city": "Arlington"
+ },
+ "m-009": {
+  "teamA": "CIV",
+  "teamB": "ECU",
+  "score": {
+   "a": 1,
+   "b": 0
+  },
+  "utcTimestamp": "2026-06-14T23:00:00.000Z",
+  "stadium": "Lincoln Financial Field",
+  "city": "Philadelphia"
+ },
+ "m-012": {
+  "teamA": "SWE",
+  "teamB": "TUN",
+  "score": {
+   "a": 5,
+   "b": 1
+  },
+  "utcTimestamp": "2026-06-15T02:00:00.000Z",
+  "stadium": "Estadio BBVA",
+  "city": "Monterrey"
+ },
+ "m-014": {
+  "teamA": "ESP",
+  "teamB": "CPV",
+  "score": {
+   "a": 0,
+   "b": 0
+  },
+  "utcTimestamp": "2026-06-15T16:00:00.000Z",
+  "stadium": "Mercedes-Benz Stadium",
+  "city": "Atlanta"
+ },
+ "m-016": {
+  "teamA": "BEL",
+  "teamB": "EGY",
+  "score": {
+   "a": 1,
+   "b": 1
+  },
+  "utcTimestamp": "2026-06-15T19:00:00.000Z",
+  "stadium": "Lumen Field",
+  "city": "Seattle"
+ },
+ "m-013": {
+  "teamA": "KSA",
+  "teamB": "URU",
+  "score": {
+   "a": 1,
+   "b": 1
+  },
+  "utcTimestamp": "2026-06-15T22:00:00.000Z",
+  "stadium": "Hard Rock Stadium",
+  "city": "Miami"
+ },
+ "m-015": {
+  "teamA": "IRN",
+  "teamB": "NZL",
+  "score": {
+   "a": 2,
+   "b": 2
+  },
+  "utcTimestamp": "2026-06-16T01:00:00.000Z",
+  "stadium": "SoFi Stadium",
+  "city": "Inglewood"
+ },
+ "m-020": {
+  "teamA": "AUT",
+  "teamB": "JOR",
+  "score": {
+   "a": 3,
+   "b": 1
+  },
+  "utcTimestamp": "2026-06-17T04:00:00.000Z",
+  "stadium": "Levi's Stadium",
+  "city": "Santa Clara"
+ },
+ "m-017": {
+  "teamA": "FRA",
+  "teamB": "SEN",
+  "score": {
+   "a": 3,
+   "b": 1
+  },
+  "utcTimestamp": "2026-06-16T19:00:00.000Z",
+  "stadium": "MetLife Stadium",
+  "city": "East Rutherford"
+ },
+ "m-018": {
+  "teamA": "IRQ",
+  "teamB": "NOR",
+  "score": {
+   "a": 1,
+   "b": 4
+  },
+  "utcTimestamp": "2026-06-16T22:00:00.000Z",
+  "stadium": "Gillette Stadium",
+  "city": "Foxborough"
+ },
+ "m-019": {
+  "teamA": "ARG",
+  "teamB": "ALG",
+  "score": {
+   "a": 3,
+   "b": 0
+  },
+  "utcTimestamp": "2026-06-17T01:00:00.000Z",
+  "stadium": "Arrowhead Stadium",
+  "city": "Kansas City"
+ },
+ "m-023": {
+  "teamA": "POR",
+  "teamB": "COD",
+  "score": {
+   "a": 1,
+   "b": 1
+  },
+  "utcTimestamp": "2026-06-17T17:00:00.000Z",
+  "stadium": "NRG Stadium",
+  "city": "Houston"
+ },
+ "m-022": {
+  "teamA": "ENG",
+  "teamB": "CRO",
+  "score": {
+   "a": 4,
+   "b": 2
+  },
+  "utcTimestamp": "2026-06-17T20:00:00.000Z",
+  "stadium": "AT&T Stadium",
+  "city": "Arlington"
+ },
+ "m-021": {
+  "teamA": "GHA",
+  "teamB": "PAN",
+  "score": {
+   "a": 1,
+   "b": 0
+  },
+  "utcTimestamp": "2026-06-17T23:00:00.000Z",
+  "stadium": "BMO Field",
+  "city": "Toronto"
+ },
+ "m-024": {
+  "teamA": "UZB",
+  "teamB": "COL",
+  "score": {
+   "a": 1,
+   "b": 3
+  },
+  "utcTimestamp": "2026-06-18T02:00:00.000Z",
+  "stadium": "Estadio Azteca",
+  "city": "Mexiko-Stadt"
+ },
+ "m-025": {
+  "teamA": "CZE",
+  "teamB": "RSA",
+  "score": {
+   "a": 1,
+   "b": 1
+  },
+  "utcTimestamp": "2026-06-18T16:00:00.000Z",
+  "stadium": "Mercedes-Benz Stadium",
+  "city": "Atlanta"
+ },
+ "m-026": {
+  "teamA": "SUI",
+  "teamB": "BIH",
+  "score": {
+   "a": 4,
+   "b": 1
+  },
+  "utcTimestamp": "2026-06-18T19:00:00.000Z",
+  "stadium": "SoFi Stadium",
+  "city": "Inglewood"
+ },
+ "m-027": {
+  "teamA": "CAN",
+  "teamB": "QAT",
+  "score": {
+   "a": 6,
+   "b": 0
+  },
+  "utcTimestamp": "2026-06-18T22:00:00.000Z",
+  "stadium": "BC Place",
+  "city": "Vancouver"
+ },
+ "m-028": {
+  "teamA": "MEX",
+  "teamB": "KOR",
+  "score": {
+   "a": 1,
+   "b": 0
+  },
+  "utcTimestamp": "2026-06-19T01:00:00.000Z",
+  "stadium": "Estadio Akron",
+  "city": "Guadalajara"
+ },
+ "m-032": {
+  "teamA": "USA",
+  "teamB": "AUS",
+  "score": {
+   "a": 2,
+   "b": 0
+  },
+  "utcTimestamp": "2026-06-19T19:00:00.000Z",
+  "stadium": "Lumen Field",
+  "city": "Seattle"
+ },
+ "m-030": {
+  "teamA": "SCO",
+  "teamB": "MAR",
+  "score": {
+   "a": 0,
+   "b": 1
+  },
+  "utcTimestamp": "2026-06-19T22:00:00.000Z",
+  "stadium": "Gillette Stadium",
+  "city": "Foxborough"
+ },
+ "m-029": {
+  "teamA": "BRA",
+  "teamB": "HAI",
+  "score": {
+   "a": 3,
+   "b": 0
+  },
+  "utcTimestamp": "2026-06-20T00:30:00.000Z",
+  "stadium": "Lincoln Financial Field",
+  "city": "Philadelphia"
+ },
+ "m-031": {
+  "teamA": "TUR",
+  "teamB": "PAR",
+  "score": {
+   "a": 0,
+   "b": 1
+  },
+  "utcTimestamp": "2026-06-20T03:00:00.000Z",
+  "stadium": "Levi's Stadium",
+  "city": "Santa Clara"
+ },
+ "m-036": {
+  "teamA": "TUN",
+  "teamB": "JPN",
+  "score": {
+   "a": 0,
+   "b": 4
+  },
+  "utcTimestamp": "2026-06-21T04:00:00.000Z",
+  "stadium": "Estadio BBVA",
+  "city": "Monterrey"
+ },
+ "m-035": {
+  "teamA": "NED",
+  "teamB": "SWE",
+  "score": {
+   "a": 5,
+   "b": 1
+  },
+  "utcTimestamp": "2026-06-20T17:00:00.000Z",
+  "stadium": "NRG Stadium",
+  "city": "Houston"
+ },
+ "m-033": {
+  "teamA": "GER",
+  "teamB": "CIV",
+  "score": {
+   "a": 2,
+   "b": 1
+  },
+  "utcTimestamp": "2026-06-20T20:00:00.000Z",
+  "stadium": "BMO Field",
+  "city": "Toronto"
+ },
+ "m-034": {
+  "teamA": "ECU",
+  "teamB": "CUW",
+  "score": {
+   "a": 0,
+   "b": 0
+  },
+  "utcTimestamp": "2026-06-21T00:00:00.000Z",
+  "stadium": "Arrowhead Stadium",
+  "city": "Kansas City"
+ },
+ "m-038": {
+  "teamA": "ESP",
+  "teamB": "KSA",
+  "score": {
+   "a": 4,
+   "b": 0
+  },
+  "utcTimestamp": "2026-06-21T16:00:00.000Z",
+  "stadium": "Mercedes-Benz Stadium",
+  "city": "Atlanta"
+ },
+ "m-039": {
+  "teamA": "BEL",
+  "teamB": "IRN",
+  "score": {
+   "a": 0,
+   "b": 0
+  },
+  "utcTimestamp": "2026-06-21T19:00:00.000Z",
+  "stadium": "SoFi Stadium",
+  "city": "Inglewood"
+ },
+ "m-037": {
+  "teamA": "URU",
+  "teamB": "CPV",
+  "score": {
+   "a": 2,
+   "b": 2
+  },
+  "utcTimestamp": "2026-06-21T22:00:00.000Z",
+  "stadium": "Hard Rock Stadium",
+  "city": "Miami"
+ },
+ "m-040": {
+  "teamA": "NZL",
+  "teamB": "EGY",
+  "score": {
+   "a": 1,
+   "b": 3
+  },
+  "utcTimestamp": "2026-06-22T01:00:00.000Z",
+  "stadium": "BC Place",
+  "city": "Vancouver"
+ },
+ "m-043": {
+  "teamA": "ARG",
+  "teamB": "AUT",
+  "score": {
+   "a": 2,
+   "b": 0
+  },
+  "utcTimestamp": "2026-06-22T17:00:00.000Z",
+  "stadium": "AT&T Stadium",
+  "city": "Arlington"
+ },
+ "m-042": {
+  "teamA": "FRA",
+  "teamB": "IRQ",
+  "score": {
+   "a": 3,
+   "b": 0
+  },
+  "utcTimestamp": "2026-06-22T21:00:00.000Z",
+  "stadium": "Lincoln Financial Field",
+  "city": "Philadelphia"
+ },
+ "m-041": {
+  "teamA": "NOR",
+  "teamB": "SEN",
+  "score": {
+   "a": 3,
+   "b": 2
+  },
+  "utcTimestamp": "2026-06-23T00:00:00.000Z",
+  "stadium": "MetLife Stadium",
+  "city": "East Rutherford"
+ },
+ "m-044": {
+  "teamA": "JOR",
+  "teamB": "ALG",
+  "score": {
+   "a": 1,
+   "b": 2
+  },
+  "utcTimestamp": "2026-06-23T03:00:00.000Z",
+  "stadium": "Levi's Stadium",
+  "city": "Santa Clara"
+ },
+ "m-047": {
+  "teamA": "POR",
+  "teamB": "UZB",
+  "score": {
+   "a": 5,
+   "b": 0
+  },
+  "utcTimestamp": "2026-06-23T17:00:00.000Z",
+  "stadium": "NRG Stadium",
+  "city": "Houston"
+ },
+ "m-045": {
+  "teamA": "ENG",
+  "teamB": "GHA",
+  "score": {
+   "a": 0,
+   "b": 0
+  },
+  "utcTimestamp": "2026-06-23T20:00:00.000Z",
+  "stadium": "Gillette Stadium",
+  "city": "Foxborough"
+ },
+ "m-046": {
+  "teamA": "PAN",
+  "teamB": "CRO",
+  "score": {
+   "a": 0,
+   "b": 1
+  },
+  "utcTimestamp": "2026-06-23T23:00:00.000Z",
+  "stadium": "BMO Field",
+  "city": "Toronto"
+ },
+ "m-048": {
+  "teamA": "COL",
+  "teamB": "COD",
+  "score": {
+   "a": 1,
+   "b": 0
+  },
+  "utcTimestamp": "2026-06-24T02:00:00.000Z",
+  "stadium": "Estadio Akron",
+  "city": "Guadalajara"
+ },
+ "m-051": {
+  "teamA": "SUI",
+  "teamB": "CAN",
+  "score": {
+   "a": 2,
+   "b": 1
+  },
+  "utcTimestamp": "2026-06-24T19:00:00.000Z",
+  "stadium": "BC Place",
+  "city": "Vancouver"
+ },
+ "m-052": {
+  "teamA": "BIH",
+  "teamB": "QAT",
+  "score": {
+   "a": 3,
+   "b": 1
+  },
+  "utcTimestamp": "2026-06-24T19:00:00.000Z",
+  "stadium": "Lumen Field",
+  "city": "Seattle"
+ },
+ "m-049": {
+  "teamA": "SCO",
+  "teamB": "BRA",
+  "score": {
+   "a": 0,
+   "b": 3
+  },
+  "utcTimestamp": "2026-06-24T22:00:00.000Z",
+  "stadium": "Hard Rock Stadium",
+  "city": "Miami"
+ },
+ "m-050": {
+  "teamA": "MAR",
+  "teamB": "HAI",
+  "score": {
+   "a": 4,
+   "b": 2
+  },
+  "utcTimestamp": "2026-06-24T22:00:00.000Z",
+  "stadium": "Mercedes-Benz Stadium",
+  "city": "Atlanta"
+ },
+ "m-053": {
+  "teamA": "CZE",
+  "teamB": "MEX",
+  "score": {
+   "a": 0,
+   "b": 3
+  },
+  "utcTimestamp": "2026-06-25T01:00:00.000Z",
+  "stadium": "Estadio Azteca",
+  "city": "Mexiko-Stadt"
+ },
+ "m-054": {
+  "teamA": "RSA",
+  "teamB": "KOR",
+  "score": {
+   "a": 1,
+   "b": 0
+  },
+  "utcTimestamp": "2026-06-25T01:00:00.000Z",
+  "stadium": "Estadio BBVA",
+  "city": "Monterrey"
+ },
+ "m-055": {
+  "teamA": "CUW",
+  "teamB": "CIV",
+  "score": {
+   "a": 0,
+   "b": 2
+  },
+  "utcTimestamp": "2026-06-25T20:00:00.000Z",
+  "stadium": "Lincoln Financial Field",
+  "city": "Philadelphia"
+ },
+ "m-056": {
+  "teamA": "ECU",
+  "teamB": "GER",
+  "score": {
+   "a": 2,
+   "b": 1
+  },
+  "utcTimestamp": "2026-06-25T20:00:00.000Z",
+  "stadium": "MetLife Stadium",
+  "city": "East Rutherford"
+ },
+ "m-057": {
+  "teamA": "JPN",
+  "teamB": "SWE",
+  "score": {
+   "a": 1,
+   "b": 1
+  },
+  "utcTimestamp": "2026-06-25T23:00:00.000Z",
+  "stadium": "AT&T Stadium",
+  "city": "Arlington"
+ },
+ "m-058": {
+  "teamA": "TUN",
+  "teamB": "NED",
+  "score": {
+   "a": 1,
+   "b": 3
+  },
+  "utcTimestamp": "2026-06-25T23:00:00.000Z",
+  "stadium": "Arrowhead Stadium",
+  "city": "Kansas City"
+ },
+ "m-059": {
+  "teamA": "TUR",
+  "teamB": "USA",
+  "score": {
+   "a": 3,
+   "b": 2
+  },
+  "utcTimestamp": "2026-06-26T02:00:00.000Z",
+  "stadium": "SoFi Stadium",
+  "city": "Inglewood"
+ },
+ "m-060": {
+  "teamA": "PAR",
+  "teamB": "AUS",
+  "score": {
+   "a": 0,
+   "b": 0
+  },
+  "utcTimestamp": "2026-06-26T02:00:00.000Z",
+  "stadium": "Levi's Stadium",
+  "city": "Santa Clara"
+ },
+ "m-061": {
+  "teamA": "NOR",
+  "teamB": "FRA",
+  "score": {
+   "a": 1,
+   "b": 4
+  },
+  "utcTimestamp": "2026-06-26T19:00:00.000Z",
+  "stadium": "Gillette Stadium",
+  "city": "Foxborough"
+ },
+ "m-062": {
+  "teamA": "SEN",
+  "teamB": "IRQ",
+  "score": {
+   "a": 5,
+   "b": 0
+  },
+  "utcTimestamp": "2026-06-26T19:00:00.000Z",
+  "stadium": "BMO Field",
+  "city": "Toronto"
+ },
+ "m-065": {
+  "teamA": "CPV",
+  "teamB": "KSA",
+  "score": {
+   "a": 0,
+   "b": 0
+  },
+  "utcTimestamp": "2026-06-27T00:00:00.000Z",
+  "stadium": "NRG Stadium",
+  "city": "Houston"
+ },
+ "m-066": {
+  "teamA": "URU",
+  "teamB": "ESP",
+  "score": {
+   "a": 0,
+   "b": 1
+  },
+  "utcTimestamp": "2026-06-27T00:00:00.000Z",
+  "stadium": "Estadio Akron",
+  "city": "Guadalajara"
+ },
+ "m-063": {
+  "teamA": "EGY",
+  "teamB": "IRN",
+  "score": {
+   "a": 1,
+   "b": 1
+  },
+  "utcTimestamp": "2026-06-27T03:00:00.000Z",
+  "stadium": "Lumen Field",
+  "city": "Seattle"
+ },
+ "m-064": {
+  "teamA": "NZL",
+  "teamB": "BEL",
+  "score": {
+   "a": 1,
+   "b": 5
+  },
+  "utcTimestamp": "2026-06-27T03:00:00.000Z",
+  "stadium": "BC Place",
+  "city": "Vancouver"
+ },
+ "m-067": {
+  "teamA": "PAN",
+  "teamB": "ENG",
+  "score": {
+   "a": 0,
+   "b": 2
+  },
+  "utcTimestamp": "2026-06-27T21:00:00.000Z",
+  "stadium": "MetLife Stadium",
+  "city": "East Rutherford"
+ },
+ "m-068": {
+  "teamA": "CRO",
+  "teamB": "GHA",
+  "score": {
+   "a": 2,
+   "b": 1
+  },
+  "utcTimestamp": "2026-06-27T21:00:00.000Z",
+  "stadium": "Lincoln Financial Field",
+  "city": "Philadelphia"
+ },
+ "m-071": {
+  "teamA": "COL",
+  "teamB": "POR",
+  "score": {
+   "a": 0,
+   "b": 0
+  },
+  "utcTimestamp": "2026-06-27T23:30:00.000Z",
+  "stadium": "Hard Rock Stadium",
+  "city": "Miami"
+ },
+ "m-072": {
+  "teamA": "COD",
+  "teamB": "UZB",
+  "score": {
+   "a": 3,
+   "b": 1
+  },
+  "utcTimestamp": "2026-06-27T23:30:00.000Z",
+  "stadium": "Mercedes-Benz Stadium",
+  "city": "Atlanta"
+ },
+ "m-069": {
+  "teamA": "ALG",
+  "teamB": "AUT",
+  "score": {
+   "a": 3,
+   "b": 3
+  },
+  "utcTimestamp": "2026-06-28T02:00:00.000Z",
+  "stadium": "Arrowhead Stadium",
+  "city": "Kansas City"
+ },
+ "m-070": {
+  "teamA": "JOR",
+  "teamB": "ARG",
+  "score": {
+   "a": 1,
+   "b": 3
+  },
+  "utcTimestamp": "2026-06-28T02:00:00.000Z",
+  "stadium": "AT&T Stadium",
+  "city": "Arlington"
+ },
+ "m-073": {
+  "teamA": "RSA",
+  "teamB": "CAN",
+  "score": {
+   "a": 0,
+   "b": 1
+  },
+  "utcTimestamp": "2026-06-28T19:00:00.000Z",
+  "stadium": "SoFi Stadium",
+  "city": "Los Angeles (Inglewood)"
+ },
+ "m-076": {
+  "teamA": "NED",
+  "teamB": "MAR",
+  "score": {
+   "a": 2,
+   "b": 3
+  },
+  "utcTimestamp": "2026-06-30T01:00:00.000Z",
+  "stadium": "Estadio BBVA",
+  "city": "Monterrey (Guadalupe)"
+ },
+ "m-074": {
+  "teamA": "BRA",
+  "teamB": "JPN",
+  "score": {
+   "a": 2,
+   "b": 1
+  },
+  "utcTimestamp": "2026-06-29T17:00:00.000Z",
+  "stadium": "NRG Stadium",
+  "city": "Houston"
+ },
+ "m-075": {
+  "teamA": "GER",
+  "teamB": "PAR",
+  "score": {
+   "a": 3,
+   "b": 4
+  },
+  "utcTimestamp": "2026-06-29T20:30:00.000Z",
+  "stadium": "Gillette Stadium",
+  "city": "Boston (Foxborough)"
+ },
+ "m-078": {
+  "teamA": "FRA",
+  "teamB": "SWE",
+  "score": {
+   "a": 3,
+   "b": 0
+  },
+  "utcTimestamp": "2026-06-30T21:00:00.000Z",
+  "stadium": "MetLife Stadium",
+  "city": "New York/New Jersey (East Rutherford)"
+ },
+ "m-077": {
+  "teamA": "CIV",
+  "teamB": "NOR",
+  "score": {
+   "a": 1,
+   "b": 2
+  },
+  "utcTimestamp": "2026-06-30T17:00:00.000Z",
+  "stadium": "AT&T Stadium",
+  "city": "Dallas (Arlington)"
+ },
+ "m-079": {
+  "teamA": "MEX",
+  "teamB": "ECU",
+  "score": {
+   "a": 2,
+   "b": 0
+  },
+  "utcTimestamp": "2026-07-01T01:00:00.000Z",
+  "stadium": "Azteca",
+  "city": "Mexico City"
+ },
+ "m-080": {
+  "teamA": "ENG",
+  "teamB": "COD",
+  "score": {
+   "a": 2,
+   "b": 1
+  },
+  "utcTimestamp": "2026-07-01T16:00:00.000Z",
+  "stadium": "Mercedes-Benz Stadium",
+  "city": "Atlanta"
+ },
+ "m-082": {
+  "teamA": "POR",
+  "teamB": "CRO",
+  "score": {
+   "a": 2,
+   "b": 1
+  },
+  "utcTimestamp": "2026-07-02T23:00:00.000Z",
+  "stadium": "BMO Field",
+  "city": "Toronto"
+ },
+ "m-081": {
+  "teamA": "BEL",
+  "teamB": "SEN",
+  "score": {
+   "a": 3,
+   "b": 2
+  },
+  "utcTimestamp": "2026-07-01T20:00:00.000Z",
+  "stadium": "Lumen Field",
+  "city": "Seattle"
+ },
+ "m-084": {
+  "teamA": "ESP",
+  "teamB": "AUT",
+  "score": {
+   "a": 3,
+   "b": 0
+  },
+  "utcTimestamp": "2026-07-02T19:00:00.000Z",
+  "stadium": "SoFi Stadium",
+  "city": "Los Angeles (Inglewood)"
+ },
+ "m-083": {
+  "teamA": "USA",
+  "teamB": "BIH",
+  "score": {
+   "a": 2,
+   "b": 0
+  },
+  "utcTimestamp": "2026-07-02T00:00:00Z",
+  "stadium": "Levi's Stadium",
+  "city": "Santa Clara"
+ },
+ "m-085": {
+  "teamA": "SUI",
+  "teamB": "ALG",
+  "score": {
+   "a": 2,
+   "b": 0
+  },
+  "utcTimestamp": "2026-07-03T03:00:00.000Z",
+  "stadium": "BC Place Stadium",
+  "city": "Vancouver"
+ },
+ "m-088": {
+  "teamA": "COL",
+  "teamB": "GHA",
+  "score": {
+   "a": 1,
+   "b": 0
+  },
+  "utcTimestamp": "2026-07-04T01:30:00.000Z",
+  "stadium": "Arrowhead Stadium",
+  "city": "Kansas City"
+ },
+ "m-086": {
+  "teamA": "AUS",
+  "teamB": "EGY",
+  "score": {
+   "a": 3,
+   "b": 5
+  },
+  "utcTimestamp": "2026-07-03T18:00:00.000Z",
+  "stadium": "AT&T Stadium",
+  "city": "Dallas (Arlington)"
+ },
+ "m-087": {
+  "teamA": "ARG",
+  "teamB": "CPV",
+  "score": {
+   "a": 3,
+   "b": 2
+  },
+  "utcTimestamp": "2026-07-03T22:00:00.000Z",
+  "stadium": "Hard Rock Stadium",
+  "city": "Miami (Miami Gardens)"
+ },
+ "m-090": {
+  "teamA": "CAN",
+  "teamB": "MAR",
+  "score": {
+   "a": 0,
+   "b": 3
+  },
+  "utcTimestamp": "2026-07-04T17:00:00.000Z",
+  "stadium": "NRG Stadium",
+  "city": "Houston"
+ },
+ "m-089": {
+  "teamA": "PAR",
+  "teamB": "FRA",
+  "score": {
+   "a": 0,
+   "b": 1
+  },
+  "utcTimestamp": "2026-07-04T21:00:00.000Z",
+  "stadium": "Lincoln Financial Field",
+  "city": "Philadelphia"
+ },
+ "m-091": {
+  "teamA": "BRA",
+  "teamB": "NOR",
+  "score": {
+   "a": 1,
+   "b": 2
+  },
+  "utcTimestamp": "2026-07-05T20:00:00.000Z",
+  "stadium": "MetLife Stadium",
+  "city": "New York/New Jersey (East Rutherford)"
+ },
+ "m-092": {
+  "teamA": "MEX",
+  "teamB": "ENG",
+  "score": {
+   "a": 2,
+   "b": 3
+  },
+  "utcTimestamp": "2026-07-06T00:00:00.000Z",
+  "stadium": "Azteca",
+  "city": "Mexico City"
+ },
+ "m-093": {
+  "teamA": "POR",
+  "teamB": "ESP",
+  "score": {
+   "a": 0,
+   "b": 1
+  },
+  "utcTimestamp": "2026-07-06T19:00:00.000Z",
+  "stadium": "AT&T Stadium",
+  "city": "Dallas (Arlington)"
+ },
+ "m-094": {
+  "teamA": "USA",
+  "teamB": "BEL",
+  "score": {
+   "a": 1,
+   "b": 4
+  },
+  "utcTimestamp": "2026-07-07T00:00:00.000Z",
+  "stadium": "Lumen Field",
+  "city": "Seattle"
+ },
+ "m-095": {
+  "teamA": "ARG",
+  "teamB": "EGY",
+  "score": {
+   "a": 3,
+   "b": 2
+  },
+  "utcTimestamp": "2026-07-07T16:00:00.000Z",
+  "stadium": "Mercedes-Benz Stadium",
+  "city": "Atlanta"
+ },
+ "m-096": {
+  "teamA": "SUI",
+  "teamB": "COL",
+  "score": {
+   "a": 4,
+   "b": 3
+  },
+  "utcTimestamp": "2026-07-07T20:00:00.000Z",
+  "stadium": "BC Place Stadium",
+  "city": "Vancouver"
+ },
+ "m-097": {
+  "teamA": "FRA",
+  "teamB": "MAR",
+  "score": {
+   "a": 2,
+   "b": 0
+  },
+  "utcTimestamp": "2026-07-09T20:00:00.000Z",
+  "stadium": "Gillette Stadium",
+  "city": "Boston (Foxborough)"
+ },
+ "m-098": {
+  "teamA": "ESP",
+  "teamB": "BEL",
+  "score": {
+   "a": 2,
+   "b": 1
+  },
+  "utcTimestamp": "2026-07-10T19:00:00.000Z",
+  "stadium": "SoFi Stadium",
+  "city": "Los Angeles (Inglewood)"
+ },
+ "m-099": {
+  "teamA": "NOR",
+  "teamB": "ENG",
+  "score": {
+   "a": 1,
+   "b": 2
+  },
+  "utcTimestamp": "2026-07-11T21:00:00.000Z",
+  "stadium": "Hard Rock Stadium",
+  "city": "Miami (Miami Gardens)"
+ },
+ "m-100": {
+  "teamA": "ARG",
+  "teamB": "SUI",
+  "score": {
+   "a": 3,
+   "b": 1
+  },
+  "utcTimestamp": "2026-07-12T01:00:00.000Z",
+  "stadium": "Arrowhead Stadium",
+  "city": "Kansas City"
+ },
+ "m-101": {
+  "teamA": "FRA",
+  "teamB": "ESP",
+  "score": {
+   "a": 0,
+   "b": 2
+  },
+  "utcTimestamp": "2026-07-14T19:00:00.000Z",
+  "stadium": "AT&T Stadium",
+  "city": "Dallas (Arlington)"
+ },
+ "m-102": {
+  "teamA": "ENG",
+  "teamB": "ARG",
+  "score": {
+   "a": 1,
+   "b": 2
+  },
+  "utcTimestamp": "2026-07-15T19:00:00.000Z",
+  "stadium": "Mercedes-Benz Stadium",
+  "city": "Atlanta"
+ },
+ "m-103": {
+  "teamA": "FRA",
+  "teamB": "ENG",
+  "score": {
+   "a": 4,
+   "b": 6
+  },
+  "utcTimestamp": "2026-07-18T21:00:00.000Z",
+  "stadium": "Hard Rock Stadium",
+  "city": "Miami (Miami Gardens)"
+ },
+ "m-104": {
+  "teamA": "ESP",
+  "teamB": "ARG",
+  "score": {
+   "a": 1,
+   "b": 0
+  },
+  "utcTimestamp": "2026-07-19T19:00:00.000Z",
+  "stadium": "MetLife Stadium",
+  "city": "New York/New Jersey (East Rutherford)"
+ }
+}
